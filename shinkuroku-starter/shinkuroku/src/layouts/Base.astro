@@ -1,0 +1,113 @@
+---
+const {
+  title,
+  description = '紅茶を、医学と歴史の両側から、世界一深く記録する。',
+  image = '/ogp-default.png',
+  article = false,
+  pubDate,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const SITE_NAME = '深紅録 -SHINKUROKU-';
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={new URL('rss.xml', Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --crimson: #6b0f1a;
+        --crimson-deep: #4a0a12;
+        --gold: #b08d57;
+        --cream: #faf6ef;
+        --ink: #2b2521;
+        --ink-soft: #5c544c;
+        --line: #e6ddcf;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: 'Shippori Mincho', serif;
+        line-height: 1.9;
+        font-size: 17px;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--crimson); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+      header.site {
+        border-bottom: 1px solid var(--line);
+        background: var(--cream);
+      }
+      header.site .wrap {
+        display: flex; align-items: baseline; justify-content: space-between;
+        padding-top: 22px; padding-bottom: 22px;
+      }
+      .logo {
+        font-family: 'Cormorant Garamond', 'Shippori Mincho', serif;
+        font-size: 26px; font-weight: 600; letter-spacing: .04em;
+        color: var(--crimson-deep);
+      }
+      .logo b { display:block; font-family:'Shippori Mincho',serif; font-size:13px; letter-spacing:.5em; color:var(--gold); font-weight:500; }
+      nav.site a { color: var(--ink-soft); font-size: 14px; margin-left: 20px; letter-spacing:.08em; }
+      main { padding: 44px 0 64px; }
+      footer.site {
+        border-top: 1px solid var(--line); color: var(--ink-soft);
+        font-size: 13px; padding: 28px 0; text-align: center; letter-spacing:.06em;
+      }
+      h1 { font-size: 30px; line-height: 1.5; letter-spacing:.02em; margin: 0 0 12px; color: var(--crimson-deep); }
+      h2 { font-size: 22px; margin: 48px 0 14px; padding-left: 14px; border-left: 4px solid var(--crimson); letter-spacing:.02em; }
+      h3 { font-size: 18px; margin: 32px 0 10px; color: var(--crimson); }
+      p { margin: 0 0 18px; }
+      blockquote { border-left: 3px solid var(--gold); margin: 24px 0; padding: 4px 18px; color: var(--ink-soft); background: #fff; }
+      .meta { color: var(--ink-soft); font-size: 13px; letter-spacing:.08em; margin-bottom: 28px; }
+      .cat { display:inline-block; background:var(--crimson); color:#fff; font-size:11px; padding:3px 10px; border-radius:2px; letter-spacing:.12em; margin-right:10px; }
+      .lead { font-size: 18px; color: var(--ink-soft); border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:8px;}
+      table { width:100%; border-collapse: collapse; margin: 24px 0; font-size: 15px; }
+      th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; }
+      th { background: #fff; color: var(--crimson-deep); }
+      .card { display:block; border:1px solid var(--line); background:#fff; padding:22px 24px; margin-bottom:18px; border-radius:3px; transition:.2s; }
+      .card:hover { border-color:var(--gold); text-decoration:none; transform: translateY(-1px); }
+      .card h2 { border:0; padding:0; margin:0 0 6px; font-size:20px; color:var(--crimson-deep); }
+      .card p { margin:0; color:var(--ink-soft); font-size:15px; }
+      .card .meta { margin:0 0 8px; }
+      hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a href="/" class="logo">SHINKUROKU<b>深 紅 録</b></a>
+        <nav class="site">
+          <a href="/">記事</a>
+          <a href="/about/">深紅録とは</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site">
+      <div class="wrap">© {new Date().getFullYear()} 深紅録 SHINKUROKU — Only the real survive.</div>
+    </footer>
+  </body>
+</html>

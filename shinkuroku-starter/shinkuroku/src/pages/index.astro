@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const fmt = (d) => d.toLocaleDateString('ja-JP', { year:'numeric', month:'long', day:'numeric' });
+---
+<Base title="深紅録 -SHINKUROKU- | 紅茶を、世界一深く記録する。">
+  <p class="lead">
+    「なんとなく美味しい」で終わらせない。<br />
+    一杯の紅茶を、成分・抽出の科学・歴史・身体への作用まで言葉にする。<br />
+    本物だけが生き残る。— 紅茶の記録、深紅録。
+  </p>
+  <hr />
+  {posts.map((post) => (
+    <a class="card" href={`/posts/${post.slug}/`}>
+      <p class="meta"><span class="cat">{post.data.category}</span>{fmt(post.data.pubDate)}</p>
+      <h2>{post.data.title}</h2>
+      <p>{post.data.description}</p>
+    </a>
+  ))}
+</Base>

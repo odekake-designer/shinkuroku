@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const fmt = (d) => d.toLocaleDateString('ja-JP', { year:'numeric', month:'long', day:'numeric' });
+---
+<Base title={`${post.data.title} | 深紅録`} description={post.data.description} article={true}>
+  <article>
+    <p class="meta"><span class="cat">{post.data.category}</span>{fmt(post.data.pubDate)}</p>
+    <h1>{post.data.title}</h1>
+    <Content />
+  </article>
+  <hr />
+  <p><a href="/">← 記事一覧へ</a></p>
+</Base>
